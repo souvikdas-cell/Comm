@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FinX NCD — All 8 Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Onest', sans-serif;
+  background: #E8ECF5;
+  padding: 40px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  width: 390px;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+.page-header .ph-label {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 1.4px; text-transform: uppercase;
+  color: #9BA5BF; margin-bottom: 4px;
+}
+.page-header .ph-title {
+  font-size: 20px; font-weight: 700;
+  color: #0F0E16; line-height: 1.2;
+}
+.page-header .ph-sub {
+  font-size: 12px; color: #9BA5BF;
+  margin-top: 4px; font-weight: 500;
+}
+
+/* ── WAR TICKER STRIP ── */
+.war-strip {
+  width: 390px;
+  background: #0F0E16;
+  border-radius: 10px;
+  padding: 9px 14px;
+  overflow: hidden;
+}
+.war-scroll {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 26s linear infinite;
+}
+@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.wi {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-right: 28px; font-size: 10px; font-weight: 700;
+}
+.wi-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.wi-r { color: #DE493B; } .wi-r .wi-dot { background: #DE493B; }
+.wi-y { color: #F9EB21; } .wi-y .wi-dot { background: #F9EB21; }
+.wi-g { color: #45B644; } .wi-g .wi-dot { background: #45B644; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  width: 390px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sl-line { flex: 1; height: 1px; background: #D0D8EE; }
+.sl-text {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: #9BA5BF;
+  white-space: nowrap;
+}
+
+/* ── CARD SHELL ── */
+.card {
+  width: 390px;
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+  border: 1px solid #E8ECF5;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+}
+
+/* ── CARD HEADER ── */
+.card-header { padding: 16px 18px 14px; position: relative; overflow: hidden; }
+.ch-glow {
+  position: absolute; top: -40px; right: -40px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+.handle {
+  width: 36px; height: 4px; border-radius: 2px;
+  background: rgba(255,255,255,0.3);
+  margin: 0 auto 12px;
+}
+.tag-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+
+.seg-tag {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.9px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 99px;
+  background: rgba(255,255,255,0.18); color: #fff;
+}
+.war-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 99px;
+  background: #DE493B; color: #fff;
+  animation: war-fade 2.2s ease-in-out infinite;
+}
+@keyframes war-fade { 0%,100%{opacity:1} 50%{opacity:0.68} }
+.war-tag .wt-dot { width: 5px; height: 5px; border-radius: 50%; background: #F9EB21; flex-shrink: 0; }
+
+.hook { font-size: 16px; font-weight: 700; line-height: 1.38; color: #fff; }
+
+/* ── CARD BODY ── */
+.card-body { padding: 14px 18px 16px; }
+
+/* Income hero */
+.income-block {
+  background: #F4F6FB;
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 10px;
+}
+.income-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 8px; }
+.i-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #9BA5BF; margin-bottom: 3px; }
+.i-amount { font-size: 30px; font-weight: 700; color: #45B644; line-height: 1; }
+.i-basis { font-size: 10px; color: #9BA5BF; margin-top: 3px; }
+.i-extra { text-align: right; }
+.e-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #9BA5BF; margin-bottom: 3px; }
+.e-amount { font-size: 17px; font-weight: 700; color: #0F0E16; }
+.e-basis { font-size: 9px; color: #9BA5BF; margin-top: 2px; }
+.i-divider { height: 1px; background: #E8ECF5; margin-bottom: 7px; }
+.i-footnote { font-size: 9px; color: #9BA5BF; text-align: center; line-height: 1.4; }
+
+/* Nudge strip */
+.nudge {
+  background: #FFFDE7; border: 1px solid #F9EB21;
+  border-radius: 8px; padding: 8px 11px;
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-bottom: 10px;
+  animation: nudge-breathe 3s ease-in-out infinite;
+}
+@keyframes nudge-breathe { 0%,100%{opacity:1} 50%{opacity:0.84} }
+.nudge-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #F9EB21; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.nudge-icon svg { width: 11px; height: 11px; }
+.nudge-text { font-size: 10px; font-weight: 600; color: #633806; line-height: 1.45; }
+.nudge-text b { color: #412402; font-weight: 700; }
+
+/* Specs */
+.specs { display: flex; gap: 6px; margin-bottom: 12px; }
+.spec {
+  flex: 1; background: #F4F6FB;
+  border-radius: 8px; padding: 8px 6px; text-align: center;
+}
+.sp-l { font-size: 8px; color: #9BA5BF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+.sp-v { font-size: 12px; font-weight: 700; color: #0F0E16; }
+.c-blue { color: #2777F3; } .c-navy { color: #1B1464; } .c-green { color: #45B644; } .c-red { color: #DE493B; }
+
+/* CTA */
+.cta {
+  display: block; width: 100%;
+  padding: 13px 0; border-radius: 8px;
+  font-family: 'Onest', sans-serif;
+  font-size: 13px; font-weight: 700;
+  border: none; cursor: pointer;
+  text-align: center; color: #fff;
+  margin-bottom: 10px;
+  position: relative; overflow: hidden;
+}
+.cta::after {
+  content: '';
+  position: absolute; top: 0; left: -100px; width: 70px; height: 100%;
+  background: rgba(255,255,255,0.15); transform: skewX(-18deg);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+@keyframes shimmer { 0%{left:-100px} 65%,100%{left:120%} }
+
+/* Launch chip */
+.launch-chip { display: flex; align-items: center; gap: 5px; justify-content: center; }
+.ld { width: 6px; height: 6px; border-radius: 50%; background: #DE493B; flex-shrink: 0; animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+.lt { font-size: 10px; color: #9BA5BF; }
+.lt b { color: #DE493B; font-weight: 700; }
+
+/* ── COMPARISON CARD SPECIFICS ── */
+.comp-row {
+  display: flex; align-items: center;
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 7px;
+}
+.cr-name { font-size: 11px; flex: 1; color: #9BA5BF; }
+.cr-name.active { color: #2D7A2D; font-weight: 700; }
+.cr-rate { font-size: 14px; font-weight: 700; margin-right: 10px; color: #9BA5BF; text-decoration: line-through; }
+.cr-rate.active { color: #45B644; text-decoration: none; }
+.cr-income { font-size: 11px; font-weight: 600; color: #9BA5BF; text-decoration: line-through; }
+.cr-income.active { color: #45B644; text-decoration: none; }
+.comp-hero { text-align: center; margin: 4px 0 10px; }
+.comp-hero-val { font-size: 13px; font-weight: 700; color: #45B644; }
+.comp-hero-sub { font-size: 9px; color: #9BA5BF; margin-top: 2px; }
+
+/* ── SCARCITY CHIP (replaces date) ── */
+.scarcity-chip {
+  display: flex; align-items: center; gap: 5px; justify-content: center; margin-bottom: 8px;
+}
+.sc-dot { width: 6px; height: 6px; border-radius: 50%; background: #DE493B; flex-shrink: 0; animation: blink 1.2s infinite; }
+.sc-text { font-size: 10px; color: #9BA5BF; }
+.sc-text b { color: #DE493B; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="ph-label">Choice FinX · NCD Campaign · Now Open</div>
+  <div class="ph-title">8 Segment Cards</div>
+  <div class="ph-sub">10.50% Coupon · ICRA A- · ₹25 Cr Limited Issue · Min ₹1L</div>
+</div>
+
+<!-- WAR TICKER -->
+<div class="war-strip">
+  <div class="war-scroll">
+    <div class="wi wi-r"><div class="wi-dot"></div>US-IRAN WAR ACTIVE</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>NIFTY -12% MTD</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>SENSEX -8,000 PTS IN MAR</div>
+    <div class="wi wi-y"><div class="wi-dot"></div>BRENT CRUDE $115/BBL</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>FII OUTFLOW ₹46,100 CR</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>RUPEE RECORD LOW ₹93.71</div>
+    <div class="wi wi-y"><div class="wi-dot"></div>STRAIT OF HORMUZ BLOCKED</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>₹22L CR WEALTH ERASED</div>
+    <div class="wi wi-g"><div class="wi-dot"></div>GOLD ETF +8% (SAFE HAVEN)</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>US-IRAN WAR ACTIVE</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>NIFTY -12% MTD</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>SENSEX -8,000 PTS IN MAR</div>
+    <div class="wi wi-y"><div class="wi-dot"></div>BRENT CRUDE $115/BBL</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>FII OUTFLOW ₹46,100 CR</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>RUPEE RECORD LOW ₹93.71</div>
+    <div class="wi wi-y"><div class="wi-dot"></div>STRAIT OF HORMUZ BLOCKED</div>
+    <div class="wi wi-r"><div class="wi-dot"></div>₹22L CR WEALTH ERASED</div>
+    <div class="wi wi-g"><div class="wi-dot"></div>GOLD ETF +8% (SAFE HAVEN)</div>
+  </div>
+</div>
+
+
+<!-- ── SECTION A ── -->
+<div class="section-label"><div class="sl-line"></div><div class="sl-text">35–45 Age Group</div><div class="sl-line"></div></div>
+
+
+<!-- CARD 1 — 35–45 · >5L -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#1A4DB8 0%,#2777F3 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">35–45 · Portfolio 5L+</div>
+      <div class="war-tag"><div class="wt-dot"></div>Sensex –12% in March</div>
+    </div>
+    <div class="hook">Your portfolio has taken the hit.<br>Don't let your cash take it too.</div>
+  </div>
+  <div class="card-body">
+    <div class="nudge">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M5.5 1L6.8 3.9H10L7.4 5.6L8.4 8.8L5.5 7L2.6 8.8L3.6 5.6L1 3.9H4.2L5.5 1Z" fill="#412402"/></svg></div>
+      <div class="nudge-text">While equity bled 12%, this NCD keeps paying <b>₹10,500/mo per ₹10L</b> — every month, no deviation.</div>
+    </div>
+    <div class="income-block">
+      <div class="income-top">
+        <div>
+          <div class="i-label">Monthly Income</div>
+          <div class="i-amount">₹10,500</div>
+          <div class="i-basis">per ₹10L invested</div>
+        </div>
+        <div class="i-extra">
+          <div class="e-label">Over 24 months</div>
+          <div class="e-amount">+₹21,000</div>
+          <div class="e-basis">extra per ₹1L</div>
+        </div>
+      </div>
+      <div class="i-divider"></div>
+      <div class="i-footnote">Min. ₹1L · Coupon 10.50% p.a. · Paid monthly · Subject to tax</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Coupon</div><div class="sp-v c-blue">10.50%</div></div>
+      <div class="spec"><div class="sp-l">Tenure</div><div class="sp-v">24 Mo</div></div>
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-navy">ICRA A-</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v">1.1x</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#2777F3">Invest in NCD — Min ₹1L</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+<!-- CARD 2 — 35–45 · <5L -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#2D7A2D 0%,#45B644 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">35–45 · Portfolio &lt;5L</div>
+      <div class="war-tag"><div class="wt-dot"></div>Markets down 12%</div>
+    </div>
+    <div class="hook">You've worked hard for this money.<br>Let it work harder — safely.</div>
+  </div>
+  <div class="card-body">
+    <div class="nudge">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4" stroke="#412402" stroke-width="1.2"/><path d="M5.5 3.5V5.8L7 7" stroke="#412402" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="nudge-text">Issue closes once ₹25 Cr is raised. <b>Allotment is first-come, first-served.</b> Don't wait.</div>
+    </div>
+    <div class="income-block">
+      <div class="income-top">
+        <div>
+          <div class="i-label">Monthly Income</div>
+          <div class="i-amount">₹10,500</div>
+          <div class="i-basis">per ₹10L invested</div>
+        </div>
+        <div class="i-extra">
+          <div class="e-label">Over 24 months</div>
+          <div class="e-amount">+₹21,000</div>
+          <div class="e-basis">extra per ₹1L</div>
+        </div>
+      </div>
+      <div class="i-divider"></div>
+      <div class="i-footnote">Min. ₹1L · Coupon 10.50% p.a. · Paid monthly · Subject to tax</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Min. Amount</div><div class="sp-v c-green">₹1L</div></div>
+      <div class="spec"><div class="sp-l">Tenure</div><div class="sp-v">24 Mo</div></div>
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-navy">ICRA A-</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v c-green">1.1x</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#45B644">Start with ₹1L — Invest Now</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+<!-- ── SECTION B ── -->
+<div class="section-label"><div class="sl-line"></div><div class="sl-text">45–60 Age Group</div><div class="sl-line"></div></div>
+
+
+<!-- CARD 3 — 45–60 · >5L (SVP Benchmark) -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#1B1464 0%,#3C3489 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">45–60 · Portfolio 5L+</div>
+      <div class="war-tag"><div class="wt-dot"></div>₹22L Cr wealth erased</div>
+    </div>
+    <div class="hook">You've built it.<br>Now let it pay you back — every month.</div>
+  </div>
+  <div class="card-body">
+    <div class="nudge">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M2 8L5.5 3.5L9 8" stroke="#412402" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.5 3.5V1.5" stroke="#412402" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div class="nudge-text">Equity fell. The market shook. This NCD's coupon <b>didn't move.</b> ₹10,500/mo is fixed for 24 months.</div>
+    </div>
+    <div class="income-block">
+      <div class="income-top">
+        <div>
+          <div class="i-label">Monthly Income</div>
+          <div class="i-amount">₹10,500</div>
+          <div class="i-basis">per ₹10L invested</div>
+        </div>
+        <div class="i-extra">
+          <div class="e-label">Over 24 months</div>
+          <div class="e-amount">+₹21,000</div>
+          <div class="e-basis">extra per ₹1L</div>
+        </div>
+      </div>
+      <div class="i-divider"></div>
+      <div class="i-footnote">Min. ₹1L · Coupon 10.50% p.a. · Paid monthly · Subject to tax</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Coupon</div><div class="sp-v c-navy">10.50%</div></div>
+      <div class="spec"><div class="sp-l">Tenure</div><div class="sp-v">24 Mo</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v c-navy">1.1x</div></div>
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-navy">ICRA A-</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#1B1464">Protect & Earn — Min ₹1L</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+<!-- CARD 4 — 45–60 · <5L — Comparison -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#1d5c1d 0%,#45B644 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">45–60 · Portfolio &lt;5L</div>
+      <div class="war-tag"><div class="wt-dot"></div>Oil $115 · FD losing to inflation</div>
+    </div>
+    <div class="hook">Your FD gives 7%.<br>Inflation is running higher.<br>This NCD gives 10.50%.</div>
+  </div>
+  <div class="card-body">
+    <div class="comp-row" style="background:#F4F6FB">
+      <span class="cr-name">Bank FD (avg)</span>
+      <span class="cr-rate">7.0%</span>
+      <span class="cr-income">₹583/mo per ₹1L</span>
+    </div>
+    <div class="comp-row" style="background:#E8F5E9">
+      <span class="cr-name active">FinX NCD · ICRA A-</span>
+      <span class="cr-rate active">10.50%</span>
+      <span class="cr-income active">₹875/mo per ₹1L</span>
+    </div>
+    <div class="comp-hero">
+      <div class="comp-hero-val">₹10,500/mo income per ₹10L invested</div>
+      <div class="comp-hero-sub">Security: 1.1x face value cover · Tenure: 24 months · Min. ₹1L</div>
+    </div>
+    <div class="nudge" style="margin-bottom:10px">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5H9M6.5 3L9 5.5L6.5 8" stroke="#412402" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="nudge-text">At crude $115, real inflation erodes your FD's 7% in real time. <b>This NCD is inflation's counterweight.</b></div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Coupon</div><div class="sp-v c-green">10.50%</div></div>
+      <div class="spec"><div class="sp-l">Tenure</div><div class="sp-v">24 Mo</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v">1.1x</div></div>
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-navy">ICRA A-</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#45B644">Make the Switch — Min ₹1L</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+<!-- ── SECTION C ── -->
+<div class="section-label"><div class="sl-line"></div><div class="sl-text">60+ Age Group</div><div class="sl-line"></div></div>
+
+
+<!-- CARD 5 — 60+ · >5L -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#0C447C 0%,#2777F3 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">60+ · Portfolio 5L+</div>
+      <div class="war-tag"><div class="wt-dot"></div>War. Oil. Volatility. Uncertainty.</div>
+    </div>
+    <div class="hook">The market won't stop shaking.<br>Your income doesn't have to.</div>
+  </div>
+  <div class="card-body">
+    <div class="nudge">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M5.5 2C3.6 2 2 3.6 2 5.5S3.6 9 5.5 9 9 7.4 9 5.5 7.4 2 5.5 2Z" stroke="#412402" stroke-width="1.2"/><path d="M5.5 4.5V5.8" stroke="#412402" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="7" r="0.5" fill="#412402"/></svg></div>
+      <div class="nudge-text">Sensex lost <b>8,000 points in March alone.</b> This NCD is completely unaffected by market movement.</div>
+    </div>
+    <div class="income-block">
+      <div class="income-top">
+        <div>
+          <div class="i-label">Monthly Income</div>
+          <div class="i-amount">₹10,500</div>
+          <div class="i-basis">per ₹10L invested</div>
+        </div>
+        <div class="i-extra">
+          <div class="e-label">Over 24 months</div>
+          <div class="e-amount">+₹21,000</div>
+          <div class="e-basis">extra per ₹1L</div>
+        </div>
+      </div>
+      <div class="i-divider"></div>
+      <div class="i-footnote">Min. ₹1L · Coupon 10.50% p.a. · Paid monthly · Subject to tax</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Coupon</div><div class="sp-v c-blue">10.50%</div></div>
+      <div class="spec"><div class="sp-l">Payout</div><div class="sp-v c-blue">Monthly</div></div>
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-navy">ICRA A-</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v">1.1x</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#2777F3">Secure Monthly Income — Min ₹1L</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+<!-- CARD 6 — 60+ · <5L -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#3A3D5C 0%,#6B6F8E 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">60+ · Portfolio &lt;5L</div>
+      <div class="war-tag"><div class="wt-dot"></div>FIIs sold ₹46,100 Cr in 9 days</div>
+    </div>
+    <div class="hook">You've earned the right to sleep well.<br>This NCD lets you keep doing that.</div>
+  </div>
+  <div class="card-body">
+    <div class="nudge">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M3 6C3 4.3 4.3 3 6 3S9 4.3 9 6V8.5H3V6Z" stroke="#412402" stroke-width="1.1"/><path d="M4 8.5V9.5M8 8.5V9.5" stroke="#412402" stroke-width="1.1" stroke-linecap="round"/></svg></div>
+      <div class="nudge-text">ICRA A- rated. 1.1x asset-backed. <b>Designed for investors who can't afford surprises.</b></div>
+    </div>
+    <div class="income-block">
+      <div class="income-top">
+        <div>
+          <div class="i-label">Monthly Income</div>
+          <div class="i-amount">₹10,500</div>
+          <div class="i-basis">per ₹10L invested</div>
+        </div>
+        <div class="i-extra">
+          <div class="e-label">Over 24 months</div>
+          <div class="e-amount">+₹21,000</div>
+          <div class="e-basis">extra per ₹1L</div>
+        </div>
+      </div>
+      <div class="i-divider"></div>
+      <div class="i-footnote">Min. ₹1L · Coupon 10.50% p.a. · Paid monthly · Subject to tax</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-blue">ICRA A-</div></div>
+      <div class="spec"><div class="sp-l">Tenure</div><div class="sp-v">24 Mo</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v">1.1x</div></div>
+      <div class="spec"><div class="sp-l">Min. Amount</div><div class="sp-v c-green">₹1L</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#3A3D5C">Start with ₹1L — Invest Now</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+<!-- ── SECTION D ── -->
+<div class="section-label"><div class="sl-line"></div><div class="sl-text">Active Traders</div><div class="sl-line"></div></div>
+
+
+<!-- CARD 7 — Active Traders -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#993C1D 0%,#DE493B 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">Active Traders · Large Portfolio</div>
+      <div class="war-tag"><div class="wt-dot"></div>Sitting out the Iran war?</div>
+    </div>
+    <div class="hook">Idle cash earns nothing.<br>Park it here. Earn ₹10,500/mo<br>while you wait.</div>
+  </div>
+  <div class="card-body">
+    <div class="nudge">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><rect x="1.5" y="4.5" width="8" height="5" rx="1" stroke="#412402" stroke-width="1.1"/><path d="M3.5 4.5V3.5C3.5 2.7 4.2 2 5 2H6C6.8 2 7.5 2.7 7.5 3.5V4.5" stroke="#412402" stroke-width="1.1"/></svg></div>
+      <div class="nudge-text">Listed on BSE/NSE. <b>Exit in secondary market</b> once the war settles. No lock-in anxiety.</div>
+    </div>
+    <div class="income-block">
+      <div class="income-top">
+        <div>
+          <div class="i-label">Monthly Income</div>
+          <div class="i-amount">₹10,500</div>
+          <div class="i-basis">per ₹10L invested</div>
+        </div>
+        <div class="i-extra">
+          <div class="e-label">Over 24 months</div>
+          <div class="e-amount">+₹21,000</div>
+          <div class="e-basis">extra per ₹1L</div>
+        </div>
+      </div>
+      <div class="i-divider"></div>
+      <div class="i-footnote">Min. ₹1L · Coupon 10.50% p.a. · Listed BSE/NSE · Subject to tax</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Coupon</div><div class="sp-v c-blue">10.50%</div></div>
+      <div class="spec"><div class="sp-l">Listing</div><div class="sp-v c-blue">BSE/NSE</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v">1.1x</div></div>
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-navy">ICRA A-</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#DE493B">Activate Idle Cash — Min ₹1L</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+<!-- ── SECTION E ── -->
+<div class="section-label"><div class="sl-line"></div><div class="sl-text">All Segments — Comparison Card</div><div class="sl-line"></div></div>
+
+
+<!-- CARD 8 — Universal Comparison (FD vs NCD) -->
+<div class="card">
+  <div class="card-header" style="background:linear-gradient(135deg,#0A1A38 0%,#1A4DB8 50%,#2777F3 100%)">
+    <div class="ch-glow"></div>
+    <div class="handle"></div>
+    <div class="tag-row">
+      <div class="seg-tag">All Investors</div>
+      <div class="war-tag"><div class="wt-dot"></div>Oil $115 · FD losing to real inflation</div>
+    </div>
+    <div class="hook">Your savings account is losing<br>to a ₹115/barrel world.<br>This NCD is the fix.</div>
+  </div>
+  <div class="card-body">
+    <div class="comp-row" style="background:#F4F6FB">
+      <span class="cr-name">Bank Savings (avg)</span>
+      <span class="cr-rate">3.5%</span>
+      <span class="cr-income">₹292/mo per ₹1L</span>
+    </div>
+    <div class="comp-row" style="background:#FFF8E1;border:1px solid #F9EB21">
+      <span class="cr-name" style="color:#854F0B;font-weight:700">Bank FD (avg)</span>
+      <span class="cr-rate" style="color:#854F0B;text-decoration:none">7.0%</span>
+      <span class="cr-income" style="color:#854F0B;text-decoration:none">₹583/mo per ₹1L</span>
+    </div>
+    <div class="comp-row" style="background:#E8F5E9;border:1px solid #45B644">
+      <span class="cr-name active">FinX NCD · ICRA A-</span>
+      <span class="cr-rate active">10.50%</span>
+      <span class="cr-income active">₹875/mo per ₹1L</span>
+    </div>
+    <div class="comp-hero">
+      <div class="comp-hero-val">₹10,500/mo income per ₹10L · Over 24 months</div>
+      <div class="comp-hero-sub">Security: 1.1x face value · Rated ICRA A- · Min. ₹1L</div>
+    </div>
+    <div class="nudge" style="margin-bottom:10px">
+      <div class="nudge-icon"><svg viewBox="0 0 11 11" fill="none"><path d="M5.5 1L6.8 3.9H10L7.4 5.6L8.4 8.8L5.5 7L2.6 8.8L3.6 5.6L1 3.9H4.2L5.5 1Z" fill="#412402"/></svg></div>
+      <div class="nudge-text"><b>7,336 investors</b> are already protecting their idle cash in this NCD. Limited ₹25 Cr issue — nearly filling up.</div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="sp-l">Coupon</div><div class="sp-v c-blue">10.50%</div></div>
+      <div class="spec"><div class="sp-l">Tenure</div><div class="sp-v">24 Mo</div></div>
+      <div class="spec"><div class="sp-l">Security</div><div class="sp-v">1.1x</div></div>
+      <div class="spec"><div class="sp-l">Rating</div><div class="sp-v c-navy">ICRA A-</div></div>
+    </div>
+    <div class="scarcity-chip"><div class="sc-dot"></div><span class="sc-text"><b>Limited ₹25 Cr issue</b> · First-come, first-served allotment</span></div>
+    <div class="cta" style="background:#2777F3">Invest in NCD — Min ₹1L</div>
+    <div class="launch-chip"><div class="ld"></div><span class="lt">Now Open · SEBI Registered · ₹25 Cr Issue</span></div>
+  </div>
+</div>
+
+
+</body>
+</html>
